@@ -1,0 +1,85 @@
+import { motion } from 'framer-motion';
+import { FiBriefcase } from 'react-icons/fi';
+
+const Experience = () => {
+  const experiences = [
+    {
+      role: "Application Development in DSA",
+      company: "Lovely Professional University — Training",
+      period: "Training",
+      description: [
+        "Built core data structures to handle complex data manipulation.",
+        "Optimized sorting & searching algorithms, achieving up to 50% improvement.",
+        "Applied recursion, dynamic programming, and greedy techniques."
+      ],
+      icon: <FiBriefcase className="w-6 h-6" />
+    }
+  ];
+
+  return (
+    <section id="experience" className="py-20 bg-gray-50 dark:bg-gray-800/50">
+      <div className="container mx-auto px-6 max-w-4xl">
+        <motion.div
+          initial={{ opacity: 0, y: 50 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="text-center mb-16"
+        >
+          <h2 className="text-3xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-accent-light to-purple-500 dark:from-accent-dark dark:to-purple-400 inline-block">
+            Experience & Training
+          </h2>
+          <div className="w-20 h-1 bg-accent-light dark:bg-accent-dark mx-auto mt-4 rounded"></div>
+        </motion.div>
+
+        <div className="relative border-l-2 border-accent-light/30 dark:border-accent-dark/30 ml-3 md:ml-6 space-y-12">
+          {experiences.map((item, index) => (
+            <motion.div 
+              key={index}
+              initial={{ opacity: 0, x: -50 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: index * 0.2 }}
+              className="relative pl-8 md:pl-0"
+            >
+              {/* Timeline dot mobile */}
+              <div className="md:hidden absolute -left-[41px] top-1 w-10 h-10 rounded-full bg-accent-light dark:bg-accent-dark flex items-center justify-center text-white border-4 border-primary-light dark:border-primary-dark">
+                {item.icon}
+              </div>
+
+              <div className="flex flex-col md:flex-row gap-8 items-start md:items-center">
+                {/* Desktop Date */}
+                <div className="hidden md:block w-1/4 text-right pr-8 font-bold text-accent-light dark:text-accent-dark">
+                  {item.period}
+                </div>
+
+                {/* Desktop Timeline dot */}
+                <div className="hidden md:flex absolute left-0 md:left-[25%] -translate-x-1/2 w-10 h-10 rounded-full bg-accent-light dark:bg-accent-dark items-center justify-center text-white border-4 border-primary-light dark:border-primary-dark z-10">
+                  {item.icon}
+                </div>
+
+                {/* Content Card */}
+                <div className="w-full md:w-3/4 md:pl-8">
+                  <div className="glass p-6 rounded-2xl hover:shadow-lg transition-shadow border border-gray-200 dark:border-gray-700">
+                    <div className="md:hidden font-bold text-accent-light dark:text-accent-dark mb-2">
+                      {item.period}
+                    </div>
+                    <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-1">{item.role}</h3>
+                    <h4 className="text-lg text-purple-600 dark:text-purple-400 font-medium mb-3">{item.company}</h4>
+                    <ul className="list-disc list-outside ml-4 space-y-2 text-gray-600 dark:text-gray-400 text-sm">
+                      {item.description.map((desc, i) => (
+                        <li key={i}>{desc}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default Experience;

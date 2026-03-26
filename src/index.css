@@ -1,0 +1,29 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-primary-light: #f3f4f6;
+  --color-primary-dark: #111827;
+  --color-accent-light: #3b82f6;
+  --color-accent-dark: #60a5fa;
+
+  --font-sans: "Poppins", "Inter", sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-primary-light text-gray-900 transition-colors duration-300;
+  }
+  
+  .dark body {
+    @apply bg-primary-dark text-gray-100;
+  }
+}
+
+.glass {
+  @apply bg-white/10 backdrop-blur-md border border-white/20;
+}
+
+.dark .glass {
+  @apply bg-gray-900/40 backdrop-blur-xl border border-gray-700/50 shadow-xl;
+}
